@@ -242,7 +242,7 @@ class Target {
     if (this.type === 'LASER') {
       this._drawLaser(ctx);
     } else {
-      if (this.type === 'FISH' && this.vx < 0) ctx.scale(-1, 1);
+      if (this.type === 'FISH' && this.vx > 0) ctx.scale(-1, 1);
       ctx.font = `${this.cfg.size * 2}px serif`;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
