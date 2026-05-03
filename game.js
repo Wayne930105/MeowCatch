@@ -338,8 +338,8 @@ class MeowGame {
     this.targets = []; this.particles = []; this.ripples = []; this.popups = [];
     this.running = true;
 
-    this._spawn('LASER');
-    this._spawn('MOUSE');
+    const initModes = getActiveModes();
+    initModes.forEach(mode => this._spawn(mode));
 
     document.getElementById('startScreen').style.display = 'none';
     document.getElementById('ui').style.display = 'flex';
@@ -433,7 +433,7 @@ class MeowGame {
     const H2 = this.H / 2;
     this.popups.push(new ScorePopup(W2, H2, `⬆ LEVEL ${this.level}`, '#ffd93d'));
 
-    const extra = ['LASER', 'MOUSE', 'FISH'];
+    const extra = getActiveModes();
     if (this.targets.length < 6) {
       this._spawn(extra[Math.floor(Math.random() * extra.length)]);
     }
@@ -475,9 +475,10 @@ class MeowGame {
     const spd = 1 + (this.level - 1) * 0.18;
     const respawn = [];
 
+    const activeModes = getActiveModes();
     this.targets = this.targets.filter(t => {
       const alive = t.update(spd);
-      if (!alive) respawn.push(['LASER', 'MOUSE', 'FISH'][Math.floor(Math.random() * 3)]);
+      if (!alive) respawn.push(activeModes[Math.floor(Math.random() * activeModes.length)]);
       return alive;
     });
     respawn.forEach(type => this._spawn(type));
@@ -517,7 +518,20 @@ if ('serviceWorker' in navigator) {
   });
 }
 
+function getActiveModes() {
+  return Array.from(document.querySelectorAll('.mode-toggle.active'))
+    .map(el => el.dataset.mode);
+}
+
 const game = new MeowGame();
+
+document.querySelectorAll('.mode-toggle').forEach(btn => {
+  btn.addEventListener('pointerdown', () => {
+    const isActive = btn.classList.contains('active');
+    if (isActive && getActiveModes().length === 1) return;
+    btn.classList.toggle('active');
+  });
+});
 
 document.getElementById('startBtn').addEventListener('pointerdown', () => {
   initAudio();
