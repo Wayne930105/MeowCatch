@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- App background -->
+  <rect width="512" height="512" rx="90" fill="#0a0a1a"/>
+
+  <!-- Laser dot — outer corona layers -->
+  <circle cx="256" cy="148" r="88" fill="rgba(255,0,0,0.10)"/>
+  <circle cx="256" cy="148" r="58" fill="rgba(255,30,0,0.30)"/>
+  <circle cx="256" cy="148" r="34" fill="rgba(255,60,0,0.72)"/>
+  <circle cx="256" cy="148" r="14" fill="white"/>
+
+  <!-- Paw — toe pads (top row) -->
+  <ellipse cx="152" cy="288" rx="44" ry="40" fill="#e07070"/>
+  <ellipse cx="224" cy="262" rx="40" ry="37" fill="#e07070"/>
+  <ellipse cx="300" cy="262" rx="40" ry="37" fill="#e07070"/>
+  <ellipse cx="370" cy="288" rx="44" ry="40" fill="#e07070"/>
+
+  <!-- Paw — main palm pad -->
+  <ellipse cx="256" cy="382" rx="90" ry="78" fill="#e07070"/>
+
+  <!-- Subtle gloss on palm -->
+  <ellipse cx="234" cy="358" rx="32" ry="22" fill="rgba(255,255,255,0.13)"/>
+</svg>

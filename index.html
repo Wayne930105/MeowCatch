@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0a0a1a">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="MeowCatch">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icons/icon.svg">
+  <link rel="stylesheet" href="style.css">
+  <title>MeowCatch</title>
+</head>
+<body>
+  <canvas id="gameCanvas"></canvas>
+
+  <div id="startScreen">
+    <div class="start-content">
+      <div class="title-icon">🐾</div>
+      <h1>MeowCatch</h1>
+      <p class="subtitle">貓咪互動遊戲</p>
+      <div class="targets-preview">
+        <span class="preview-item laser-tag">🔴 雷射點</span>
+        <span class="preview-item">🐭 小老鼠</span>
+        <span class="preview-item">🐟 游動魚</span>
+      </div>
+      <button id="startBtn">
+        <span>開始遊戲</span>
+        <span class="btn-icon">🐾</span>
+      </button>
+      <p class="tip">💡 建議全螢幕遊玩<br>請記得貼上鋼化玻璃膜保護螢幕！</p>
+    </div>
+  </div>
+
+  <div id="ui">
+    <div id="levelDisplay">Lv.1</div>
+    <div id="scoreDisplay">
+      <span class="score-label">得分</span>
+      <span id="score">0</span>
+    </div>
+  </div>
+
+  <div id="combo"></div>
+
+  <script src="game.js"></script>
+</body>
+</html>

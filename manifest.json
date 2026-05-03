@@ -1,0 +1,27 @@
+{
+  "name": "MeowCatch 貓咪互動遊戲",
+  "short_name": "MeowCatch",
+  "description": "專為貓咪設計的觸控互動遊戲 — 雷射點、小老鼠、游動魚",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#0a0a1a",
+  "theme_color": "#0a0a1a",
+  "lang": "zh-TW",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}
